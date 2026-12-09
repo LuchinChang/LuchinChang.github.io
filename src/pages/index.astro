@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { publications, me } from '../data/publications';
+import { fmtDate, livePosts } from '../lib';
+
+const posts = await livePosts();
+const news = await Promise.all(
+  (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).map(async (n) => ({ ...n, Body: (await render(n)).Content })),
+);
+---
+<Base>
+<main class="wrap" id="top">
+<div class="story">
+<div class="pic">
+<svg class="hg" id="hg" role="img" preserveAspectRatio="xMinYMid meet" aria-label="An hourglass. On top, a world painted like a classical scroll; at the waist, people from many professions and centuries around one spec; below, a network growing a world of its own. Data falls through the spec, then the glass turns over."></svg><div class="cap" id="cap"></div>
+</div>
+<div class="intro" id="bio">
+<div class="who"><img src="/portrait.jpg" alt="Lu-Chin Chang smiling, in a black shirt" width="600" height="600">
+<div class="nm"><h1>Lu-Chin Chang</h1><p class="zh" lang="zh-Hant">張律勤</p></div></div>
+<p class="lead">Building the bridge between logical specification and neural networks.</p>
+<p>Hello! I'm a first-year PhD student in CS at Georgia Tech. I am fortunate to be advised by Professor <a href="https://suguman.github.io">Suguman Bansal</a>. I work in formal methods and reinforcement learning.</p>
+<p>In my free time, I like to <a href="/music/">play music</a>, read, and cook. My favorite band is <a href="https://youtu.be/L_XJ_s5IsQc?si=xsGBx-EqoAYvD0wP">Snarky Puppy</a>.</p>
+<p>I was born and raised in Taipei, Taiwan, and did my undergrad at Zhejiang University. I've lived in four cities (Taipei, Hangzhou, Shenzhen, Atlanta), each of which became a hometown to me.</p>
+<div class="links"><a class="arrow" href="mailto:luchin_chang+website@gatech.edu" title="luchin_chang+website@gatech.edu">Email <span class="ar">↗</span></a><a class="arrow" href="https://scholar.google.com/citations?user=aBWiEhQAAAAJ&hl=en">Scholar <span class="ar">↗</span></a><a class="arrow" href="/cv.pdf">CV <span class="ar">↗</span></a></div>
+</div>
+</div>
+
+<section class="sec" id="publications">
+<div class="side"><h2>Publications</h2></div>
+<div class="body">
+{publications.map((p) => (
+<article class="pub">
+<p class="kicker">{p.kind} · {p.short}</p>
+<h3>{p.title}</h3>
+<p class="au">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === me ? <b>{a}</b> : a}</>)}</p>
+<p class="ven">{p.venue}</p>
+<div class="links">{p.links.map((l) => <a class="arrow" href={l.href}>{l.text} <span class="ar">↗</span></a>)}</div>
+</article>
+))}
+</div>
+</section>
+
+<section class="sec" id="news">
+<div class="side"><h2>News</h2></div>
+<div class="body">
+{news.map((n) => (
+<article class="pub">
+<p class="kicker">{fmtDate(n.data.date)}</p>
+<h3>{n.data.title}</h3>
+<n.Body />
+{n.data.link && <div class="links"><a class="arrow" href={n.data.link}>{n.data.linkText ?? 'Read more'} <span class="ar">↗</span></a></div>}
+</article>
+))}
+</div>
+</section>
+
+<section class="sec" id="blog">
+<div class="side"><h2>Blog</h2></div>
+<div class="body">
+{posts.length === 0
+  ? <p class="quiet">No posts yet. The first one is on its way.</p>
+  : <ul class="posts">{posts.map((p) => (
+    <li><a href={`/blog/${p.id}/`}><p class="kicker">{fmtDate(p.data.date)}</p><h3>{p.data.title}</h3>{p.data.summary && <p>{p.data.summary}</p>}</a></li>
+  ))}</ul>}
+</div>
+</section>
+</main>
+
+<script is:inline src="/hourglass.js"></script>
+<script is:inline>
+hourglass(document.getElementById('hg'),+(location.hash.match(/t=(\d+)/)||[])[1]||0,(location.hash.match(/z=(\w+)/)||[])[1]);
+{
+const navs=[...document.querySelectorAll('.bar nav a')];
+const mark=id=>{for(const a of navs)a.setAttribute('aria-current',a.getAttribute('href')==='/#'+id);};
+const so=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)mark(en.target.id);},{rootMargin:'-40% 0px -55% 0px'});
+for(const s of document.querySelectorAll('.sec'))so.observe(s);
+}
+</script>
+</Base>

@@ -1,0 +1,25 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { fmtDate, livePosts } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await livePosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.summary} current="Blog">
+<main class="wrap">
+<article class="post">
+<header>
+<p class="kicker">{fmtDate(post.data.date)}</p>
+<h1>{post.data.title}</h1>
+{post.data.summary && <p class="sum">{post.data.summary}</p>}
+<a class="arrow" href="/#blog">← All posts</a>
+</header>
+<div class="prose"><Content /></div>
+</article>
+</main>
+</Base>

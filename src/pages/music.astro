@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { tracks } from '../data/music';
+---
+<Base title="My Music" description="Lu-Chin Chang's music: songs and live videos." bare>
+<main class="music">
+<div class="stage">
+<a class="back" href="/">← Back</a>
+<img src="/band.jpg" alt="Lu-Chin singing on stage with a band under blue and red lights" width="850" height="566">
+<div class="wrap"><h1>My Music</h1><p>Yes, my hair used to be long.</p></div>
+</div>
+<div class="wrap"><div class="tracks">
+{tracks.map((t) => (
+<a class="track" href={t.href} style={`--g:${t.glow}`}><div class="vis"><div class="play"></div></div><div class="cap2"><b>{t.title}</b><span>Watch on YouTube</span></div></a>
+))}
+</div></div>
+</main>
+</Base>

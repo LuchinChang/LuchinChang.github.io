@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Layout boxes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffcfb;color:#311317;font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+.page{position:relative;max-width:1240px;margin:0 auto;padding:56px 50px 40px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.b{border:1.5px solid #311317;border-radius:6px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;justify-content:center;min-height:44px}
+.b small{color:#7c6764;display:block;font-size:12px}
+.b b{font-weight:600}
+.fill{background:#f3e6e2}
+.guide{position:absolute;top:18px;bottom:0;border-left:1.5px dashed #a2342b;z-index:2;pointer-events:none}
+.guide span{position:absolute;top:0;left:6px;color:#a2342b;font-weight:600;font-size:12px;white-space:nowrap;background:#fffcfb;padding:0 4px}
+.hg{position:absolute;left:20px;right:20px;border-top:1.5px dashed #2c6e8f;z-index:2}
+.hg span{position:absolute;right:0;top:-18px;color:#2c6e8f;font-weight:600;font-size:12px;background:#fffcfb;padding:0 4px}
+.lab{font-size:12px;font-weight:600;color:#7c6764;text-transform:uppercase;letter-spacing:.04em;margin:26px 0 8px}
+.hero{row-gap:16px;grid-template-rows:112px auto auto 44px}
+.sec{margin-top:16px;padding-top:16px;border-top:1px solid #cdbcb8}
+h1{font-size:20px;margin:0 0 4px}p.k{margin:0 0 6px;color:#7c6764;max-width:500px}
+ol{margin:26px 0 0;padding-left:20px;max-width:510px}li{margin:4px 0}
+</style></head><body><div class="page" id="pg">
+<h1>Layout boxes, for your check</h1>
+<p class="k">Every box starts on one of two red lines (A or B) and ends on B's gap or C. Nothing floats in between.</p>
+
+<div class="lab">Header</div>
+<div class="g" id="hdr">
+<div class="b" style="grid-column:1/6" id="name"><b>Lu-Chin Chang</b><small>site name, text sits on line A</small></div>
+<div style="grid-column:7/13;display:flex;gap:14px" id="navrow"><div class="b" id="nav1">Bio</div><div class="b">Publications</div><div class="b">News</div><div class="b">Blog</div><div class="b">Music</div><div class="b" style="margin-left:auto" id="srch">Search</div></div>
+</div>
+<p class="k" style="margin-top:6px;font-size:12px">Menu items share one text baseline with the name. First item starts on line B. Search sits at the far right and ends on line C.</p>
+
+<div class="lab">First screen</div>
+<div class="g hero" id="hero">
+<div class="b fill" style="grid-column:1/6;grid-row:1/5;align-items:center;text-align:center" id="dia"><b>Diagram</b><small>fills this box exactly: same top as the photo, same bottom as the links.<br>Labels (logic, learning, the world) stay inside the box.</small></div>
+<div style="grid-column:7/13;grid-row:1;display:flex;gap:24px">
+<div class="b fill" style="width:112px;flex:none;align-items:center;text-align:center" id="photo"><b>Photo</b><small>square</small></div>
+<div class="b" style="flex:1;justify-content:space-between;padding:0" id="nm">
+<div style="padding:6px 12px;border-bottom:1.5px dashed #311317">PhD student · Computer Science · Georgia Tech <small style="display:inline">(top = photo top)</small></div>
+<div style="padding:2px 12px"><b style="font-size:20px">Lu-Chin Chang</b></div>
+<div style="padding:6px 12px;border-top:1.5px dashed #311317">張律勤 <small style="display:inline">(bottom = photo bottom)</small></div>
+</div></div>
+<div class="b" style="grid-column:7/13;grid-row:2;min-height:76px"><b>One-line statement</b><small>Building the bridge between logical specification and neural networks.</small></div>
+<div class="b" style="grid-column:7/13;grid-row:3;min-height:230px"><b>Bio text</b><small>three paragraphs, full width of this column</small></div>
+<div class="b" style="grid-column:7/13;grid-row:4;flex-direction:row;justify-content:flex-start;gap:28px;align-items:center" id="links"><span>Email</span><span>Scholar</span><span>GitHub</span><span>CV</span></div>
+</div>
+
+<div class="lab">Sections below (same two lines)</div>
+<div class="g sec"><div class="b" style="grid-column:1/6"><b>Publications</b><small>section title on line A</small></div><div class="b" style="grid-column:7/13;min-height:90px">Paper entry<small>content on line B</small></div></div>
+<div class="g sec"><div class="b" style="grid-column:1/6"><b>News</b></div><div class="b" style="grid-column:7/13;min-height:70px">News entry</div></div>
+<div class="g sec"><div class="b" style="grid-column:1/6"><b>Blog</b></div><div class="b" style="grid-column:7/13;min-height:70px">Filters · post list</div></div>
+
+<ol>
+<li><b>Header:</b> the name starts on line A, the menu starts on line B, and all header text sits on one baseline.</li>
+<li><b>Diagram and bio:</b> two boxes of equal height. Tops and bottoms line up (blue lines).</li>
+<li><b>Photo and name:</b> the photo is a square as tall as the three text lines beside it. Affiliation touches the top, 張律勤 touches the bottom.</li>
+<li><b>Everything below</b> keeps the same A and B lines, so the page reads as two columns from top to bottom.</li>
+</ol>
+</div>
+<script>
+const pg=document.getElementById('pg'),R=e=>document.getElementById(e).getBoundingClientRect(),P=pg.getBoundingClientRect();
+const v=(x,t)=>{const d=document.createElement('div');d.className='guide';d.style.left=(x-P.left)+'px';d.innerHTML='<span>'+t+'</span>';pg.appendChild(d)};
+v(R('name').left,'A');v(R('nav1').left,'B');v(R('links').right-1,'C');
+const h=(y,t)=>{const d=document.createElement('div');d.className='hg';d.style.top=(y-P.top)+'px';d.innerHTML='<span>'+t+'</span>';pg.appendChild(d)};
+h(R('dia').top,'tops align');h(R('dia').bottom,'bottoms align');
+</script></body></html>

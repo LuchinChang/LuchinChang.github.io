@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { publications } from '../data/publications';
+import { fmtDate, livePosts } from '../lib';
+
+interface Props { title?: string; description?: string; current?: string; bare?: boolean }
+const { title, description = 'Lu-Chin Chang is a PhD student in computer science at Georgia Tech, building the bridge between logical specification and neural networks.', current, bare = false } = Astro.props;
+const full = title ? `${title} · Lu-Chin Chang` : 'Lu-Chin Chang';
+const url = new URL(Astro.url.pathname, Astro.site);
+
+// Everything the search box can find, collected when the site is built.
+const posts = await livePosts();
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const items = [
+  ...publications.map((p) => ({ k: 'Paper', t: p.title, d: `${p.authors.join(', ')} · ${p.short}`, h: '/#publications' })),
+  ...news.map((n) => ({ k: 'News', t: n.data.title, d: fmtDate(n.data.date), h: '/#news' })),
+  ...posts.map((p) => ({ k: 'Post', t: p.data.title, d: [fmtDate(p.data.date), p.data.summary].filter(Boolean).join(' · '), h: `/blog/${p.id}/` })),
+];
+const nav = [['Bio', '/#top'], ['Publications', '/#publications'], ['News', '/#news'], ['Blog', '/#blog'], ['Music', '/music/']];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:title" content={full}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={url}>
+<meta property="og:image" content={new URL('/portrait.jpg', Astro.site)}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<slot name="head" />
+</head>
+<body>
+{!bare && (
+<header class="bar"><div class="wrap">
+<a class="word" href="/#top">Lu-Chin Chang</a>
+<nav>{nav.map(([t, h]) => <a href={h} aria-current={current === t ? 'true' : undefined}>{t}</a>)}<button type="button" id="sjump">Search</button></nav>
+</div></header>
+)}
+<slot />
+{!bare && <footer class="foot"><div class="wrap">© {new Date().getFullYear()} Lu-Chin Chang · Atlanta, Georgia</div></footer>}
+{!bare && (
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-label="Search the site"><div class="sbox"><input id="sq" type="search" placeholder="Search papers, news and posts…" autocomplete="off"><ul class="list" id="sres"></ul></div></div>
+<script is:inline type="application/json" id="sitems" set:html={JSON.stringify(items).replace(/</g, '\\u003c')}></script>
+<script is:inline>
+{
+const items=JSON.parse(document.getElementById('sitems').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scrim=document.getElementById('scrim'),sq=document.getElementById('sq'),sres=document.getElementById('sres');
+const srender=()=>{const v=sq.value.trim().toLowerCase();const hits=items.filter(i=>!v||(i.t+' '+i.d).toLowerCase().includes(v));
+sres.innerHTML=hits.length?hits.map(i=>`<li><a href="${esc(i.h)}"><p class="kicker">${esc(i.k)}</p><h4>${esc(i.t)}</h4><p>${esc(i.d)}</p></a></li>`).join(''):'<li class="empty">Nothing matches yet.</li>';};
+const sopen=()=>{scrim.classList.add('open');sq.value='';srender();sq.focus();},sclose=()=>scrim.classList.remove('open');
+document.getElementById('sjump').addEventListener('click',sopen);sq.addEventListener('input',srender);
+scrim.addEventListener('click',e=>{if(e.target===scrim||e.target.closest('a'))sclose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sclose();else if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();sopen();}});
+}
+</script>
+)}
+</body>
+</html>
