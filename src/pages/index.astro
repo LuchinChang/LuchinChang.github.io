@@ -61,6 +61,17 @@ const news = await Promise.all(
 </div>
 </section>
 
+<section class="sec" id="blog">
+<div class="side"><h2>Blog</h2></div>
+<div class="body">
+{posts.length === 0
+  ? <p class="quiet">No posts yet. The first one is on its way.</p>
+  : <ul class="posts">{posts.map((p) => (
+    <li><a href={`/blog/${p.id}/`}><p class="kicker">{fmtDate(p.data.date)}</p><h3>{p.data.title}</h3>{p.data.summary && <p>{p.data.summary}</p>}</a></li>
+  ))}</ul>}
+</div>
+</section>
+
 <section class="sec" id="learning">
 <div class="side"><h2>Learning</h2></div>
 <div class="body">
@@ -91,17 +102,6 @@ const news = await Promise.all(
   return <li class={d === c.sections.length ? 'clear' : undefined}><span class="cn">Ch. {c.n}</span><span class="ct">{c.title}</span><span class="dots">{c.sections.map((x) => <i class={x.done ? 'on' : undefined} title={`§${x.id} ${x.title}`}></i>)}</span><span class="cd">{d}/{c.sections.length}</span></li>;
 })}</ul>
 </article>
-</div>
-</section>
-
-<section class="sec" id="blog">
-<div class="side"><h2>Blog</h2></div>
-<div class="body">
-{posts.length === 0
-  ? <p class="quiet">No posts yet. The first one is on its way.</p>
-  : <ul class="posts">{posts.map((p) => (
-    <li><a href={`/blog/${p.id}/`}><p class="kicker">{fmtDate(p.data.date)}</p><h3>{p.data.title}</h3>{p.data.summary && <p>{p.data.summary}</p>}</a></li>
-  ))}</ul>}
 </div>
 </section>
 </main>

@@ -17,7 +17,7 @@ const items = [
   ...news.map((n) => ({ k: 'News', t: n.data.title, d: fmtDate(n.data.date), h: '/#news' })),
   ...posts.map((p) => ({ k: 'Post', t: p.data.title, d: [fmtDate(p.data.date), p.data.summary].filter(Boolean).join(' · '), h: `/blog/${p.id}/` })),
 ];
-const nav = [['Bio', '/#top'], ['Publications', '/#publications'], ['News', '/#news'], ['Learning', '/#learning'], ['Blog', '/#blog'], ['Music', '/music/']];
+const nav = [['Bio', '/#top'], ['Publications', '/#publications'], ['News', '/#news'], ['Blog', '/#blog'], ['Learning', '/#learning'], ['Music', '/music/']];
 ---
 <!DOCTYPE html>
 <html lang="en">
