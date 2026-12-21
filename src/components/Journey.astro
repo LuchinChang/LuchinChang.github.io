@@ -1,0 +1,26 @@
+---
+// The road to the 1957 Nobel Prize in Physics, after Chen Ning Yang's career.
+// Each level of the Understanding Analysis tracker moves the marker one station along.
+import { journey } from '../data/study';
+interface Props { level: number }
+const L = Math.max(1, Math.min(journey.length, Math.round(Astro.props.level)));
+const pts = journey.map((_, i) => ({ x: 34 + i * 59, y: 104 - i * 6 - (i % 2) * 10 }));
+const line = (a: typeof pts) => a.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+const here = pts[L - 1];
+const last = pts[pts.length - 1];
+---
+<svg class="road" viewBox="0 0 620 150" role="img" aria-label={`Station ${L} of ${journey.length}: ${journey[L - 1].place}, ${journey[L - 1].year}. ${journey[L - 1].what}.`}>
+  <path d={line(pts)} fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5" />
+  <path d={line(pts.slice(0, L))} fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" />
+  <path d={`M${last.x - 9} ${last.y + 12} l-5 16 l7 -3 l4 6 l3 -18 M${last.x + 9} ${last.y + 12} l5 16 l-7 -3 l-4 6 l-3 -18`} fill="var(--acc)" opacity={L === journey.length ? 1 : 0.35} />
+  <circle cx={last.x} cy={last.y} r="17" fill={L === journey.length ? 'var(--s1)' : 'var(--soft)'} stroke="var(--s2)" stroke-width="2" />
+  <text x={last.x} y={last.y + 4} text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)" font-family="IBM Plex Mono, monospace">1957</text>
+  {pts.slice(0, -1).map((p, i) => <>
+    <circle cx={p.x} cy={p.y} r="6" fill={i < L ? 'var(--acc)' : 'var(--bg)'} stroke={i < L ? 'var(--acc)' : 'var(--line)'} stroke-width="2" />
+    <text x={p.x} y={p.y + 22} text-anchor="middle" font-size="10" fill="var(--mute)" font-family="IBM Plex Mono, monospace">{journey[i].year}</text>
+  </>)}
+  <g transform={`translate(${here.x} ${here.y - (L === journey.length ? 20 : 8)})`}>
+    <path d="M0 0 l-7 -11 a8 8 0 1 1 14 0 Z" fill="var(--ink)" />
+    <circle cx="0" cy="-15" r="3" fill="var(--bg)" />
+  </g>
+</svg>

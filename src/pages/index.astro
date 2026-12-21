@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { publications, me } from '../data/publications';
 import { fmtDate, livePosts } from '../lib';
-import { study, chapters, levels } from '../data/study';
-import Epsilon from '../components/Epsilon.astro';
+import { study, chapters, journey } from '../data/study';
+import Journey from '../components/Journey.astro';
 
 const posts = await livePosts();
 const all = chapters.flatMap((c) => c.sections);
@@ -65,13 +65,18 @@ const news = await Promise.all(
 <div class="body">
 <article class="pub study">
 <p class="kicker">Updated {fmtDate(new Date(study.updated))}</p>
-<div class="buddy"><Epsilon level={study.level} size={200} /><div><p class="kicker">Study companion</p><h3>Epsilon, level {study.level}</h3><p class="au">{study.title}. Epsilon gains a piece of gear and grows a little at every level, as sections get done.</p></div></div>
-<ol class="forms">{levels.map((t, i) => <li class={i + 1 > study.level ? 'off' : undefined} title={`Level ${i + 1}: ${t}`}><Epsilon level={i + 1} size={48} locked={i + 1 > study.level} label={`Level ${i + 1}: ${t}`} /><span>{i + 1}</span></li>)}</ol>
+<div class="trip">
+<p class="kicker">The road to Stockholm · station {study.level} of {journey.length}</p>
+<h3>{journey[study.level - 1].place}, {journey[study.level - 1].year}</h3>
+<p class="au">{journey[study.level - 1].what}.{study.level < journey.length && <> Next: {journey[study.level].what}, {journey[study.level].year}.</>}</p>
+<Journey level={study.level} />
+<p class="note">Each level of progress moves one station along Chen Ning Yang's road to the 1957 Nobel Prize in Physics.</p>
+</div>
 <h3>Working through <i>{study.book}</i></h3>
 <p class="au">{study.author}, {study.edition} · {study.goal}, by {fmtDate(new Date(study.deadline))}.</p>
 <div class="meter" role="img" aria-label={`${doneCount} of ${all.length} sections done`}><span style={`width:${(100 * doneCount) / all.length}%`}></span></div>
 <p class="stat"><b>{doneCount}</b> of {all.length} sections{next && <> · next up: §{next.id} {next.title}</>}</p>
-<p class="stat game">Level {study.level} · {study.title} · {study.xp} XP{study.streak > 0 && <> · {study.streak}-day streak</>}</p>
+<p class="stat game">Level {study.level} · {study.xp} XP{study.streak > 0 && <> · {study.streak}-day streak</>}</p>
 <ul class="chaps">{chapters.map((c) => {
   const d = c.sections.filter((x) => x.done).length;
   return <li class={d === c.sections.length ? 'clear' : undefined}><span class="cn">Ch. {c.n}</span><span class="ct">{c.title}</span><span class="dots">{c.sections.map((x) => <i class={x.done ? 'on' : undefined} title={`§${x.id} ${x.title}`}></i>)}</span><span class="cd">{d}/{c.sections.length}</span></li>;
