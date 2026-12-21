@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { publications, me } from '../data/publications';
 import { fmtDate, livePosts } from '../lib';
-import { study, chapters } from '../data/study';
+import { study, chapters, levels } from '../data/study';
+import Epsilon from '../components/Epsilon.astro';
 
 const posts = await livePosts();
 const all = chapters.flatMap((c) => c.sections);
@@ -64,6 +65,8 @@ const news = await Promise.all(
 <div class="body">
 <article class="pub study">
 <p class="kicker">Updated {fmtDate(new Date(study.updated))}</p>
+<div class="buddy"><Epsilon level={study.level} size={200} /><div><p class="kicker">Study companion</p><h3>Epsilon, level {study.level}</h3><p class="au">{study.title}. Epsilon gains a piece of gear and grows a little at every level, as sections get done.</p></div></div>
+<ol class="forms">{levels.map((t, i) => <li class={i + 1 > study.level ? 'off' : undefined} title={`Level ${i + 1}: ${t}`}><Epsilon level={i + 1} size={48} locked={i + 1 > study.level} label={`Level ${i + 1}: ${t}`} /><span>{i + 1}</span></li>)}</ol>
 <h3>Working through <i>{study.book}</i></h3>
 <p class="au">{study.author}, {study.edition} · {study.goal}, by {fmtDate(new Date(study.deadline))}.</p>
 <div class="meter" role="img" aria-label={`${doneCount} of ${all.length} sections done`}><span style={`width:${(100 * doneCount) / all.length}%`}></span></div>

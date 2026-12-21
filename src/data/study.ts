@@ -13,6 +13,10 @@ export const study = {
   streak: 0,
 };
 
+// Level titles, same as the tracker's Game tab.
+export const levels = ['Epsilon Apprentice', 'Sequence Scout', 'Cauchy Cadet', 'Open-Set Explorer', 'Compact Knight',
+  'Continuity Ranger', 'Derivative Duelist', 'Uniform Warden', 'Riemann Sage', 'Lebesgue Laureate'];
+
 type Section = { id: string; title: string; done: boolean };
 type Chapter = { n: number; title: string; sections: Section[] };
 
