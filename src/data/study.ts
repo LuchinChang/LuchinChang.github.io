@@ -1,5 +1,5 @@
 // Progress on Abbott's "Understanding Analysis" (2nd ed.), shown in the Learning section of the home page.
-// To update: tick `done` on a section, and copy XP, level and streak from the Game tab of the tracker sheet.
+// To update: tick `done` on a section, and copy XP, level, streak and hours (Hours spent, Sections C3) from the tracker sheet.
 export const study = {
   book: 'Understanding Analysis',
   author: 'Stephen Abbott',
@@ -11,6 +11,7 @@ export const study = {
   level: 1,
   title: 'Epsilon Apprentice',
   streak: 1,
+  hours: 1.75,
 };
 
 // Level titles, same as the tracker's Game tab.
