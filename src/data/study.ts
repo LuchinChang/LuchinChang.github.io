@@ -7,11 +7,11 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-21',
-  xp: 140,
-  level: 1,
-  title: 'Epsilon Apprentice',
+  xp: 170,
+  level: 2,
+  title: 'Sequence Scout',
   streak: 1,
-  hours: 1.75,
+  hours: 4.33,
 };
 
 // Level titles, same as the tracker's Game tab.
