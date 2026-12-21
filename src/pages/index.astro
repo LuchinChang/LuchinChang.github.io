@@ -3,8 +3,14 @@ import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { publications, me } from '../data/publications';
 import { fmtDate, livePosts } from '../lib';
+import { study, chapters, levels } from '../data/study';
+import { companions } from '../data/companions';
+import Epsilon from '../components/Epsilon.astro';
 
 const posts = await livePosts();
+const all = chapters.flatMap((c) => c.sections);
+const doneCount = all.filter((x) => x.done).length;
+const next = all.find((x) => !x.done);
 const news = await Promise.all(
   (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).map(async (n) => ({ ...n, Body: (await render(n)).Content })),
 );
@@ -55,6 +61,39 @@ const news = await Promise.all(
 </div>
 </section>
 
+<section class="sec" id="learning">
+<div class="side"><h2>Learning</h2></div>
+<div class="body">
+<article class="pub study">
+<p class="kicker">Updated {fmtDate(new Date(study.updated))}</p>
+<div class="playground" id="stage" data-level={study.level} data-title={study.title}>
+<div class="sprite" id="sprite" title="Poke Epsilon"><div class="flip"><div class="hop">
+<div class="form old"><Epsilon level={study.level - 1} size={150} /></div>
+<div class="form new"><Epsilon level={study.level} size={150} /></div>
+</div></div></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<p class="evo" id="evo" role="status"></p>
+</div>
+<div class="buddy">
+<p class="kicker">Study companion · {companions.length} collected</p>
+<h3>Epsilon, level {study.level}</h3>
+<p class="au">{study.title}. Epsilon gains a piece of gear and grows a little at every level, as Real Analysis sections get done. Each new subject will bring a new companion to collect.</p>
+<button type="button" class="replay" id="evoReplay">Replay evolution ↻</button>
+</div>
+<ol class="forms">{levels.map((t, i) => <li class={i + 1 > study.level ? 'off' : undefined} title={`Level ${i + 1}: ${t}`}><Epsilon level={i + 1} size={48} locked={i + 1 > study.level} label={`Level ${i + 1}: ${t}`} /><span>{i + 1}</span></li>)}</ol>
+<h3>Working through <i>{study.book}</i></h3>
+<p class="au">{study.author}, {study.edition} · {study.goal}, by {fmtDate(new Date(study.deadline))}.</p>
+<div class="meter" role="img" aria-label={`${doneCount} of ${all.length} sections done`}><span style={`width:${(100 * doneCount) / all.length}%`}></span></div>
+<p class="stat"><b>{doneCount}</b> of {all.length} sections{next && <> · next up: §{next.id} {next.title}</>}</p>
+<p class="stat game">Level {study.level} · {study.title} · {study.xp} XP{study.streak > 0 && <> · {study.streak}-day streak</>}</p>
+<ul class="chaps">{chapters.map((c) => {
+  const d = c.sections.filter((x) => x.done).length;
+  return <li class={d === c.sections.length ? 'clear' : undefined}><span class="cn">Ch. {c.n}</span><span class="ct">{c.title}</span><span class="dots">{c.sections.map((x) => <i class={x.done ? 'on' : undefined} title={`§${x.id} ${x.title}`}></i>)}</span><span class="cd">{d}/{c.sections.length}</span></li>;
+})}</ul>
+</article>
+</div>
+</section>
+
 <section class="sec" id="blog">
 <div class="side"><h2>Blog</h2></div>
 <div class="body">
@@ -75,6 +114,36 @@ const navs=[...document.querySelectorAll('.bar nav a')];
 const mark=id=>{for(const a of navs)a.setAttribute('aria-current',a.getAttribute('href')==='/#'+id);};
 const so=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)mark(en.target.id);},{rootMargin:'-40% 0px -55% 0px'});
 for(const s of document.querySelectorAll('.sec'))so.observe(s);
+}
+</script>
+<script is:inline>
+{
+const st=document.getElementById('stage');
+if(st){
+const sp=document.getElementById('sprite'),evo=document.getElementById('evo'),burst=document.getElementById('burst');
+const L=+st.dataset.level,T=st.dataset.title,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x=0,busy=false,timer;
+const W=()=>Math.max(0,st.clientWidth-sp.offsetWidth);
+const place=()=>{sp.style.transform=`translateX(${x}px)`;};
+x=W()/2;place();
+const wander=()=>{if(busy||still)return;const t=Math.random()*W(),d=Math.abs(t-x),s=Math.max(d/45,.3);
+sp.classList.toggle('left',t<x);sp.classList.add('walk');sp.style.transition=`transform ${s}s linear`;x=t;place();
+timer=setTimeout(()=>{sp.classList.remove('walk');timer=setTimeout(wander,1200+Math.random()*2600);},s*1000);};
+const pop=(n,chars,dist)=>{for(let i=0;i<n;i++){const e=document.createElement('span');e.textContent=chars[i%chars.length];
+e.style.setProperty('--a',(i/n*360+Math.random()*20)+'deg');e.style.setProperty('--d',(dist*(.7+Math.random()*.5))+'px');
+e.style.left=(x+sp.offsetWidth/2-6)+'px';burst.appendChild(e);setTimeout(()=>e.remove(),1300);}};
+sp.addEventListener('click',()=>{if(busy)return;sp.classList.remove('jump');void sp.offsetWidth;sp.classList.add('jump');pop(6,['✦','ε','✧'],60);setTimeout(()=>sp.classList.remove('jump'),650);});
+const evolve=()=>{if(busy)return;busy=true;clearTimeout(timer);sp.classList.remove('walk');sp.style.transition='transform .6s ease';x=W()/2;place();evo.classList.remove('on');
+const msg=L>1?`Epsilon evolved! Level ${L} · ${T}`:`Epsilon hatched! Level 1 · ${T}`;
+if(still){evo.textContent=msg;evo.classList.add('on');busy=false;return;}
+setTimeout(()=>{sp.classList.add('evolving');setTimeout(()=>{sp.classList.add('reveal');pop(18,['∑','∫','ε','δ','∀','∃','✦'],110);evo.textContent=msg;evo.classList.add('on');
+setTimeout(()=>{sp.classList.remove('evolving','reveal');busy=false;setTimeout(()=>evo.classList.remove('on'),2500);wander();},1400);},2400);},700);};
+document.getElementById('evoReplay').addEventListener('click',evolve);
+const key='eps-seen-level';
+if(+(localStorage.getItem(key)||0)<L){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();localStorage.setItem(key,L);evolve();}},{threshold:.6}).observe(st);}
+setTimeout(wander,1500);
+addEventListener('resize',()=>{x=Math.min(x,W());place();});
+}
 }
 </script>
 </Base>
