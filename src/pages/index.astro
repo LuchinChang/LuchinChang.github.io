@@ -3,8 +3,12 @@ import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { publications, me } from '../data/publications';
 import { fmtDate, livePosts } from '../lib';
+import { study, chapters } from '../data/study';
 
 const posts = await livePosts();
+const all = chapters.flatMap((c) => c.sections);
+const doneCount = all.filter((x) => x.done).length;
+const next = all.find((x) => !x.done);
 const news = await Promise.all(
   (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).map(async (n) => ({ ...n, Body: (await render(n)).Content })),
 );
@@ -52,6 +56,24 @@ const news = await Promise.all(
 {n.data.link && <div class="links"><a class="arrow" href={n.data.link}>{n.data.linkText ?? 'Read more'} <span class="ar">↗</span></a></div>}
 </article>
 ))}
+</div>
+</section>
+
+<section class="sec" id="learning">
+<div class="side"><h2>Learning</h2></div>
+<div class="body">
+<article class="pub study">
+<p class="kicker">Updated {fmtDate(new Date(study.updated))}</p>
+<h3>Working through <i>{study.book}</i></h3>
+<p class="au">{study.author}, {study.edition} · {study.goal}, by {fmtDate(new Date(study.deadline))}.</p>
+<div class="meter" role="img" aria-label={`${doneCount} of ${all.length} sections done`}><span style={`width:${(100 * doneCount) / all.length}%`}></span></div>
+<p class="stat"><b>{doneCount}</b> of {all.length} sections{next && <> · next up: §{next.id} {next.title}</>}</p>
+<p class="stat game">Level {study.level} · {study.title} · {study.xp} XP{study.streak > 0 && <> · {study.streak}-day streak</>}</p>
+<ul class="chaps">{chapters.map((c) => {
+  const d = c.sections.filter((x) => x.done).length;
+  return <li class={d === c.sections.length ? 'clear' : undefined}><span class="cn">Ch. {c.n}</span><span class="ct">{c.title}</span><span class="dots">{c.sections.map((x) => <i class={x.done ? 'on' : undefined} title={`§${x.id} ${x.title}`}></i>)}</span><span class="cd">{d}/{c.sections.length}</span></li>;
+})}</ul>
+</article>
 </div>
 </section>
 

@@ -11,6 +11,7 @@ Lu-Chin Chang's personal site, built with [Astro](https://astro.build).
 | News | add a Markdown file in `src/content/news/` |
 | Blog | add a Markdown file in `src/content/blog/` (copy `_template.md`) |
 | Music videos | `src/data/music.ts` |
+| Learning progress (Abbott) | `src/data/study.ts` |
 | CV | replace `public/cv.pdf` |
 | Photos | `public/portrait.jpg`, `public/band.jpg` |
 | Hourglass drawing | `public/hourglass.js` |
