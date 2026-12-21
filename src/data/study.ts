@@ -7,10 +7,10 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-21',
-  xp: 0,
+  xp: 140,
   level: 1,
   title: 'Epsilon Apprentice',
-  streak: 0,
+  streak: 1,
 };
 
 // Level titles, same as the tracker's Game tab.
@@ -24,7 +24,7 @@ const s = (id: string, title: string, done = false): Section => ({ id, title, do
 
 export const chapters: Chapter[] = [
   { n: 2, title: 'Sequences and Series', sections: [
-    s('2.2', 'The Limit of a Sequence'),
+    s('2.2', 'The Limit of a Sequence', true),
     s('2.3', 'The Algebraic and Order Limit Theorems'),
     s('2.4', 'The Monotone Convergence Theorem and Infinite Series'),
     s('2.5', 'Subsequences and the Bolzano–Weierstrass Theorem'),
