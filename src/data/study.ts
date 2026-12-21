@@ -7,7 +7,7 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-21',
-  xp: 170,
+  xp: 180,
   level: 2,
   title: 'Sequence Scout',
   streak: 1,
