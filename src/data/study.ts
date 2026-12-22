@@ -7,11 +7,11 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-22',
-  xp: 335,
-  level: 2,
-  title: 'Sequence Scout',
+  xp: 430,
+  level: 3,
+  title: 'Cauchy Cadet',
   streak: 2,
-  hours: 4,
+  hours: 6.08,
 };
 
 // Level titles, same as the tracker's Game tab.
@@ -27,7 +27,7 @@ export const chapters: Chapter[] = [
   { n: 2, title: 'Sequences and Series', sections: [
     s('2.2', 'The Limit of a Sequence', true),
     s('2.3', 'The Algebraic and Order Limit Theorems', true),
-    s('2.4', 'The Monotone Convergence Theorem and Infinite Series'),
+    s('2.4', 'The Monotone Convergence Theorem and Infinite Series', true),
     s('2.5', 'Subsequences and the Bolzano–Weierstrass Theorem'),
     s('2.6', 'The Cauchy Criterion'),
     s('2.7', 'Properties of Infinite Series'),
