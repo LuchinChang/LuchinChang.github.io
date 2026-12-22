@@ -327,10 +327,12 @@ const G=470,GRAIN='#a2342b',LIT='#f6cf5a';
 const BASEW=84,BASEN=470;
 const setTri=(t,lv)=>{t.lv=lv;t.fill.style.opacity=lv==2?1:lv==1?.55:0;t.wire.setAttribute('class','tw l'+lv);if(t.feat)t.feat.style.opacity=lv==2?1:0;for(const p of t.pts)p.dot.setAttribute('class','nd'+(p.adj.some(a=>a.lv>0)?' on':''));};
 const MX=200,MY=277;
-const gT1=el('path',{d:'M30 98A170 60 0 0 1 370 98L280 277L120 277z',fill:'var(--b1)',opacity:.15},glassG),gT2=el('path',{d:'M120 277L30 456A170 60 0 0 0 370 456L280 277z',fill:'var(--b1)',opacity:.15},glassG);
-el('path',{d:'M30 98L120 277L30 456M370 98L280 277L370 456',fill:'none',class:'gl','stroke-opacity':.3,'stroke-width':1.2},glassG);
+const gT1=el('path',{fill:'var(--b1)',opacity:.15},glassG),gT2=el('path',{fill:'var(--b1)',opacity:.15},glassG);
+const gLn=el('path',{fill:'none',class:'gl','stroke-opacity':.3,'stroke-width':1.2},glassG);
+// The glass runs from under the upper disc to the rim of the lower disc's top face; which end is "lower" swaps when the glass is turned over.
+let gSx=0;const setGlass=sx=>{if(sx===gSx)return;gSx=sx;const a=sx<0?84:98,b=sx<0?456:470;gT1.setAttribute('d',`M30 ${a}A170 60 0 0 1 370 ${a}L280 277L120 277z`);gT2.setAttribute('d',`M120 277L30 ${b}A170 60 0 0 0 370 ${b}L280 277z`);gLn.setAttribute('d',`M30 ${a}L120 277L30 ${b}M370 ${a}L280 277L370 ${b}`);};setGlass(1);
 let flipped=0;
-const rot=deg=>{const sc=Math.cos(deg*Math.PI/180),sv=(Math.abs(sc)<.004?.004:sc).toFixed(4);const dq=((deg%360)+360)%360,sx=dq>90&&dq<270?-1:1;worldG.setAttribute('transform',`translate(200 84) scale(${sx} ${sv}) translate(-200 -84)`);netG.setAttribute('transform',`translate(200 470) scale(${sx} ${sv}) translate(-200 -470)`);spin.setAttribute('transform',deg%360?`rotate(${deg.toFixed(2)} ${MX} ${MY})`:'');const dm=((deg%180)+180)%180,dd=Math.min(dm,180-dm)/20,sm=dd>=1?1:dd*dd*(3-2*dd),k=1-.43*Math.sqrt(Math.abs(Math.sin(deg*Math.PI/180)))*sm;cam.setAttribute('transform',Math.abs(k-1)<1e-4?'':`translate(${MX} ${MY}) scale(${k.toFixed(4)}) translate(${-MX} ${-MY})`);};
+const rot=deg=>{const sc=Math.cos(deg*Math.PI/180),sv=(Math.abs(sc)<.004?.004:sc).toFixed(4);const dq=((deg%360)+360)%360,sx=dq>90&&dq<270?-1:1;setGlass(sx);worldG.setAttribute('transform',`translate(200 84) scale(${sx} ${sv}) translate(-200 -84)`);netG.setAttribute('transform',`translate(200 470) scale(${sx} ${sv}) translate(-200 -470)`);spin.setAttribute('transform',deg%360?`rotate(${deg.toFixed(2)} ${MX} ${MY})`:'');const dm=((deg%180)+180)%180,dd=Math.min(dm,180-dm)/20,sm=dd>=1?1:dd*dd*(3-2*dd),k=1-.43*Math.sqrt(Math.abs(Math.sin(deg*Math.PI/180)))*sm;cam.setAttribute('transform',Math.abs(k-1)<1e-4?'':`translate(${MX} ${MY}) scale(${k.toFixed(4)}) translate(${-MX} ${-MY})`);};
 const fy=y=>flipped?2*MY-y:y;
 // ---------- the sheet and the grains
 const stand=PEOPLE.map(p=>({x:p[0],y:p[1]}));
