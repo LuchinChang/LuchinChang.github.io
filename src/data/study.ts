@@ -11,7 +11,7 @@ export const study = {
   level: 2,
   title: 'Sequence Scout',
   streak: 2,
-  hours: 3.33,
+  hours: 4,
 };
 
 // Level titles, same as the tracker's Game tab.
