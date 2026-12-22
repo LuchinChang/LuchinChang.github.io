@@ -6,11 +6,11 @@ export const study = {
   edition: '2nd ed.',
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
-  updated: '2026-12-21',
-  xp: 180,
+  updated: '2026-12-22',
+  xp: 285,
   level: 2,
   title: 'Sequence Scout',
-  streak: 1,
+  streak: 2,
   hours: 3.33,
 };
 
@@ -26,7 +26,7 @@ const s = (id: string, title: string, done = false): Section => ({ id, title, do
 export const chapters: Chapter[] = [
   { n: 2, title: 'Sequences and Series', sections: [
     s('2.2', 'The Limit of a Sequence', true),
-    s('2.3', 'The Algebraic and Order Limit Theorems'),
+    s('2.3', 'The Algebraic and Order Limit Theorems', true),
     s('2.4', 'The Monotone Convergence Theorem and Infinite Series'),
     s('2.5', 'Subsequences and the Bolzano–Weierstrass Theorem'),
     s('2.6', 'The Cauchy Criterion'),
