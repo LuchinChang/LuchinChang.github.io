@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { publications, me } from '../data/publications';
@@ -14,6 +16,9 @@ const next = all.find((x) => !x.done);
 const news = await Promise.all(
   (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).map(async (n) => ({ ...n, Body: (await render(n)).Content })),
 );
+
+// The address changes whenever the file does, so browsers never pair a cached old drawing with new styles.
+const hourglassSrc = `/hourglass.js?v=${createHash('sha256').update(readFileSync('public/hourglass.js')).digest('hex').slice(0, 10)}`;
 ---
 <Base>
 <main class="wrap" id="top">
@@ -106,7 +111,7 @@ const news = await Promise.all(
 </section>
 </main>
 
-<script is:inline src="/hourglass.js"></script>
+<script is:inline src={hourglassSrc}></script>
 <script is:inline>
 hourglass(document.getElementById('hg'),+(location.hash.match(/t=(\d+)/)||[])[1]||0);
 {
