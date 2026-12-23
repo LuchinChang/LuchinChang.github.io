@@ -11,7 +11,7 @@ export const study = {
   level: 3,
   title: 'Cauchy Cadet',
   streak: 3,
-  hours: 6.08,
+  hours: 9.08,
 };
 
 // Level titles, same as the tracker's Game tab.
