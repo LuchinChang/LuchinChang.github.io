@@ -1,4 +1,4 @@
-function hourglass(svg,sim,z0){
+function hourglass(svg,sim){
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
 const VB=[14,14,372,532];svg.setAttribute('viewBox',VB.join(' '));
@@ -321,7 +321,6 @@ for(const [x,y] of [[150,52],[176,44],[204,50],[228,42],[252,50],[190,58]]){cons
 const mist=el('g',{'clip-path':'url(#isl)',style:'pointer-events:none;transition:opacity .9s'},TOP);
 for(const [x,y,rx,ry] of [[130,66,80,32],[270,66,80,30],[170,110,80,26],[270,108,90,28],[200,88,100,38]])el('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#mistg)'},mist);
 // ---------- state, glass, layer placement
-const hits=el('g',{});
 const still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 const G=470,GRAIN='#a2342b',LIT='#f6cf5a';
 const BASEW=84,BASEN=470;
@@ -376,62 +375,37 @@ const updRip=(p,now)=>{const v=(now-p.t)/(p.big?700:380);if(v>=1){p.e.remove();r
 const orbit=(g,u,op)=>{const a=Math.PI*u;g.setAttribute('transform',`translate(${(200-130*Math.cos(a)).toFixed(1)} ${(70-58*Math.sin(a)).toFixed(1)})`);g.style.opacity=op*Math.pow(Math.sin(a),.5);};
 const celestial=now=>{orbit(sun,(now/52000+.12)%1,1);orbit(moon,(now/52000+.62)%1,.95);orbit(sat,1-(now/31000)%1,1);};
 
-// ---------- zoom (targets follow each layer)
-const box=(cx,cy,z)=>{const w=372/z,h=532/z;return [Math.max(-20,Math.min(386-w,cx-w/2)),Math.max(-70,Math.min(616-h,cy-h/2)),w,h];};
-const Zf=k=>k=='world'?[box(200,fy(84),1.3),'The world: old and new on one scroll']:k=='waist'?[box(200,276,2.2),'The spec: written together, across professions and centuries']:[box(200,fy(462),1.4),'The network: growing a world of its own'];
-const cap=document.getElementById('cap');
-let cur=VB.slice(),from=cur,to=VB,zt=0,zraf=0,layer=null,leaveTO=0,ptype='mouse',flipping=false;
-const setVB=b=>{cur=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '));};
-const tick=n=>{const u=Math.min(1,(n-zt)/450);setVB(from.map((v,i)=>lerp(v,to[i],ease(u))));zraf=u<1?requestAnimationFrame(tick):0;};
-const hel={};
-const go=(k,force)=>{if(flipping&&!force)return;if(k===layer)return;layer=k;to=k?Zf(k)[0]:VB;from=cur.slice();if(k)cap.textContent=Zf(k)[1];cap.classList.toggle('on',!!k);
-  for(const n in hel){const h=hel[n];const s=n===k?1.3:1;h.setAttribute('rx',h.b[0]*s);h.setAttribute('ry',h.b[1]*s);}
-  if(sim){setVB(to);return;}zt=performance.now();if(!zraf)zraf=requestAnimationFrame(tick);};
-const placeHits=()=>{hel.world.setAttribute('cy',fy(86));hel.net.setAttribute('cy',fy(470));};
-svg.addEventListener('pointerdown',e=>{ptype=e.pointerType;},true);
-for(const [k,cx,cy,rx,ry,lab] of [['world',200,86,186,70,'Zoom to the world'],['waist',200,268,96,58,'Zoom to the spec and its people'],['net',200,470,186,76,'Zoom to the network']]){
-  const h=hel[k]=el('ellipse',{cx,cy,rx,ry,class:'hit',tabindex:0,role:'button','aria-label':lab},hits);h.b=[rx,ry];
-  h.addEventListener('pointerenter',e=>{if(e.pointerType=='touch')return;clearTimeout(leaveTO);go(k);});
-  h.addEventListener('pointerleave',e=>{if(e.pointerType=='touch')return;leaveTO=setTimeout(()=>go(null),90);});
-  h.addEventListener('focus',()=>go(k));h.addEventListener('blur',()=>go(null));
-  h.addEventListener('click',e=>{if(ptype=='touch'){e.stopPropagation();go(layer===k?null:k);}});}
-svg.addEventListener('click',()=>{if(ptype=='touch')go(null);});
-
-// ---------- loop
-const F1=14000,FD=2200,P2=F1+FD,F2=P2+10000,HOLD=F2+FD,FADE=HOLD+5000,LOOP=FADE+1000;
+// ---------- timeline (plays once, then rests until the page is reloaded)
+const F1=14000,FD=2200,P2=F1+FD,F2=P2+10000,HOLD=F2+FD,END=HOLD+5000;
 const SP1=[300,11800],SP2=[P2+150,P2+8000];
 const reset=()=>{for(const p of live)p.e.remove();live=[];pend=[];for(const t of tris)setTri(t,0);rows.forEach((r,i)=>r.style.opacity=i<3?1:0);nextRow=3;nonrej=0;landed=0;sP1=0;sP2=0;
   for(const d of ['n','p','a'])POP[d].forEach(i=>i.g.style.opacity=0);WIN.forEach(w=>w.r.setAttribute('fill',WDARK));mist.style.opacity=.55;
   const sp=[...POP.n,...POP.a,...POP.p],ev=sp.concat(WIN);for(let i=ev.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[ev[i],ev[j]]=[ev[j],ev[i]];}evs=ev;};
 const finish=()=>{for(const t of tris)setTri(t,t.max);rows.forEach(r=>r.style.opacity=1);for(const d of ['n','p','a'])POP[d].forEach(i=>i.g.style.opacity=1);WIN.forEach(w=>w.r.setAttribute('fill',LIT));mist.style.opacity=0;celestial(14000);};
-placeHits();
 rot(0);
-const initZ=()=>{if(z0&&hel[z0]){layer=z0;const z=Zf(z0);setVB(z[0]);cap.textContent=z[1];cap.classList.add('on');}};
-if(still){finish();svg.pauseAnimations&&svg.pauseAnimations();initZ();return;}
+if(still){finish();svg.pauseAnimations&&svg.pauseAnimations();return;}
 reset();
-let lastTh=0,t0=sim?0:performance.now(),si=0,nsp=SP1[0],nsp2=SP2[0];
+let lastTh=0,si=0,nsp=SP1[0],nsp2=SP2[0];
 const bk=u=>{const c=.9*1.525;return u<.5?(Math.pow(2*u,2)*((c+1)*2*u-c))/2:(Math.pow(2*u-2,2)*((c+1)*(2*u-2)+c)+2)/2;};
 const theta=T=>T<F1?0:T<P2?180*bk((T-F1)/FD):T<F2?180:T<HOLD?180+180*bk((T-F2)/FD):360;
 const frame=now=>{
-  cur_now=now;let T=now-t0;
-  if(T>=LOOP){reset();svg.classList.remove('fade');t0+=LOOP;T-=LOOP;nsp=SP1[0];nsp2=SP2[0];}
+  cur_now=now;const T=now;
   const th=theta(T),fl=(T>=F1&&T<P2)||(T>=F2&&T<HOLD);
-  if(fl&&!flipping){flipping=true;for(const n in hel)hel[n].style.pointerEvents='none';if(layer)go(null,true);}
-  if(!fl&&flipping){flipping=false;for(const n in hel)hel[n].style.pointerEvents='';}
   const nf=(T>=P2&&T<F2)?1:T>=F1&&T<P2?(th>90?1:0):T>=F2&&T<HOLD?(th>270?0:1):0;
   if(fl||nf!==flipped||th!==lastTh){rot(th);lastTh=th;}
-  if(nf!==flipped){flipped=nf;if(!fl)placeHits();}
+  if(nf!==flipped)flipped=nf;
   while(T>=nsp&&nsp<SP1[1]){spawn(now,1);nsp+=140*(.88+.24*rnd());}
   while(T>=nsp2&&nsp2<SP2[1]){spawn(now,2);nsp2+=140*(.88+.24*rnd());}
   if(T>=P2&&T<P2+50)for(const t of tris)if(t.lv<t.max)setTri(t,t.max);
   if(T>=F2-100&&landed<NP2)for(const w of WIN)w.r.setAttribute('fill',LIT);
   if(T>=F2-100)mist.style.opacity=0;
-  if(T>=FADE&&!svg.classList.contains('fade'))svg.classList.add('fade');
   for(let i=pend.length-1;i>=0;i--)if(now>=pend[i].t){const t=pend[i].tri;if(t.max==2&&t.lv==1)setTri(t,2);pend.splice(i,1);}
   live=live.filter(p=>p.rip?updRip(p,now):updGrain(p,now)).concat(rq.splice(0));
   celestial(now);
-  if(!sim)requestAnimationFrame(frame);
 };
-if(sim){for(let n=0;n<=sim;n+=16)frame(n);}else requestAnimationFrame(frame);
-initZ();
+const rest=()=>{svg.classList.add('rest');svg.pauseAnimations&&svg.pauseAnimations();};
+// The clock only advances while frames are drawn, so a page opened in a background tab still plays from the start.
+let clock=0,last=0;
+const play=n=>{if(last)clock+=Math.min(100,Math.max(0,n-last));last=n;frame(clock);if(clock<END)requestAnimationFrame(play);else rest();};
+if(sim){for(let n=0;n<=Math.min(sim,END);n+=16)frame(n);if(sim>=END)rest();}else requestAnimationFrame(play);
 }

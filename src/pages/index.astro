@@ -19,7 +19,7 @@ const news = await Promise.all(
 <main class="wrap" id="top">
 <div class="story">
 <div class="pic">
-<svg class="hg" id="hg" role="img" preserveAspectRatio="xMinYMid meet" aria-label="An hourglass. On top, a world painted like a classical scroll; at the waist, people from many professions and centuries around one spec; below, a network growing a world of its own. Data falls through the spec, then the glass turns over."></svg><div class="cap" id="cap"></div>
+<svg class="hg" id="hg" role="img" preserveAspectRatio="xMinYMid meet" aria-label="An hourglass. On top, a world painted like a classical scroll; at the waist, people from many professions and centuries around one spec; below, a network growing a world of its own. Data falls through the spec, then the glass turns over."></svg>
 </div>
 <div class="intro" id="bio">
 <div class="who"><img src="/portrait.jpg" alt="Lu-Chin Chang smiling, in a black shirt" width="600" height="600">
@@ -108,7 +108,7 @@ const news = await Promise.all(
 
 <script is:inline src="/hourglass.js"></script>
 <script is:inline>
-hourglass(document.getElementById('hg'),+(location.hash.match(/t=(\d+)/)||[])[1]||0,(location.hash.match(/z=(\w+)/)||[])[1]);
+hourglass(document.getElementById('hg'),+(location.hash.match(/t=(\d+)/)||[])[1]||0);
 {
 const navs=[...document.querySelectorAll('.bar nav a')];
 const mark=id=>{for(const a of navs)a.setAttribute('aria-current',a.getAttribute('href')==='/#'+id);};

@@ -88,12 +88,9 @@ footer.foot{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--mut
 }
 @media(max-width:600px){body{font-size:16px}}
 
-.hg{--b1:#c3d2c8;--b2:#8ea59b;--s1:#ecd9b4;--s2:#c9a36a;--ink:#311317;--bg:#fffcfb;transition:opacity .9s}
-.pic .cap{position:absolute;left:0;right:0;bottom:4px;text-align:left;font:italic 400 18px/1.2 "Crimson Pro",Georgia,serif;color:var(--ink);opacity:0;transition:opacity .35s;pointer-events:none;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}.pic .cap.on{opacity:1}
+.hg{--b1:#c3d2c8;--b2:#8ea59b;--s1:#ecd9b4;--s2:#c9a36a;--ink:#311317;--bg:#fffcfb}
 .hg .gl{stroke:light-dark(#311317,#f3e8e5)}
 .hg .win{transition:fill .6s}
-.hg .hit{fill:transparent;stroke:none;pointer-events:all;cursor:zoom-in;outline:none}.hg .hit:focus-visible{stroke:#a2342b;stroke-opacity:.4;stroke-dasharray:3 3}
-.hg.fade{opacity:0}
 .hg .wv{animation:hgwv 4s linear infinite}@keyframes hgwv{to{transform:translateX(var(--p))}}
 .hg .foam{animation:hgfoam 3.4s ease-in-out infinite alternate}@keyframes hgfoam{from{opacity:.3}to{opacity:.8}}
 .hg .tf{transition:opacity 1s;stroke:#3a2e26;stroke-opacity:.5;stroke-width:.45;stroke-linejoin:round}
@@ -101,6 +98,7 @@ footer.foot{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--mut
 .hg .tw.l1{stroke-opacity:.5;stroke-dasharray:none}.hg .tw.l2{stroke-opacity:0}
 .hg .nd{fill:var(--bg);stroke:var(--ink);stroke-width:1;opacity:.4;transition:opacity .6s,fill .6s}.hg .nd.on{fill:var(--ink);opacity:1}
 .hg .pop,.hg .ft,.hg .row{transition:opacity .9s}
+.hg.rest .wv,.hg.rest .foam{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.hg .wv,.hg .foam{animation:none}}
 
 /* blog */
