@@ -4,7 +4,7 @@ export const me = 'Lu-Chin Chang';
 export const publications = [
   {
     kind: 'Conference paper',
-    short: 'AAAI-27',
+    short: 'AAAI-27 (Oral)',
     title: 'Q-Learning for Reachability in MEC-Free MDPs',
     authors: ['Lu-Chin Chang', 'Suguman Bansal'],
     venue: 'AAAI Conference on Artificial Intelligence, 2027',
