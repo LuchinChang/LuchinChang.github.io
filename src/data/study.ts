@@ -6,11 +6,11 @@ export const study = {
   edition: '2nd ed.',
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
-  updated: '2026-12-24',
-  xp: 720,
+  updated: '2026-12-25',
+  xp: 740,
   level: 3,
   title: 'Cauchy Cadet',
-  streak: 4,
+  streak: 5,
   hours: 14.08,
 };
 
