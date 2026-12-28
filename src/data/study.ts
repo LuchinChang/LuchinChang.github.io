@@ -11,7 +11,7 @@ export const study = {
   level: 4,
   title: 'Open-Set Explorer',
   streak: 0,
-  hours: 14.08,
+  hours: 18.08,
 };
 
 // Level titles, same as the tracker's Game tab.
