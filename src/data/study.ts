@@ -7,7 +7,7 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-28',
-  xp: 815,
+  xp: 910,
   level: 4,
   title: 'Open-Set Explorer',
   streak: 1,
@@ -34,7 +34,7 @@ export const chapters: Chapter[] = [
     s('2.8', 'Double Summations and Products of Infinite Series'),
   ] },
   { n: 3, title: 'Basic Topology of R', sections: [
-    s('3.2', 'Open and Closed Sets'),
+    s('3.2', 'Open and Closed Sets', true),
     s('3.3', 'Compact Sets'),
     s('3.4', 'Perfect Sets and Connected Sets'),
     s('3.5', "Baire's Theorem"),
