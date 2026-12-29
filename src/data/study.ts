@@ -7,7 +7,7 @@ export const study = {
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
   updated: '2026-12-29',
-  xp: 940,
+  xp: 1005,
   level: 4,
   title: 'Open-Set Explorer',
   streak: 2,
@@ -35,7 +35,7 @@ export const chapters: Chapter[] = [
   ] },
   { n: 3, title: 'Basic Topology of R', sections: [
     s('3.2', 'Open and Closed Sets', true),
-    s('3.3', 'Compact Sets'),
+    s('3.3', 'Compact Sets', true),
     s('3.4', 'Perfect Sets and Connected Sets'),
     s('3.5', "Baire's Theorem"),
   ] },
