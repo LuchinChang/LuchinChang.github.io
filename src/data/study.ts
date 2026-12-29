@@ -6,12 +6,12 @@ export const study = {
   edition: '2nd ed.',
   goal: 'All 30 sections of Chapters 2–7 before Spring classes start',
   deadline: '2027-01-10',
-  updated: '2026-12-28',
-  xp: 910,
+  updated: '2026-12-29',
+  xp: 940,
   level: 4,
   title: 'Open-Set Explorer',
-  streak: 1,
-  hours: 21.31,
+  streak: 2,
+  hours: 23.29,
 };
 
 // Level titles, same as the tracker's Game tab.
